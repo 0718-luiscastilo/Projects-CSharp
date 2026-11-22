@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text;
-
+using System.Globalization;
 public class Funciones{
         public static void RegistarRobot(RobotIndustrial[] robot, ref int totalRobot, int MAX_ROBOT){
             if(totalRobot >= MAX_ROBOT){
@@ -79,7 +79,7 @@ public class Funciones{
                         Console.WriteLine("El estado no puede estar vacío. Ingrese nuevamente el estado del Robot: ");
                         estadoRoborEnsamble = Console.ReadLine() ?? "";
                     }
-                    while(!estadoRoborEnsamble.Equals("Opertivo", StringComparison.OrdinalIgnoreCase) && 
+                    while(!estadoRoborEnsamble.Equals("Operativo", StringComparison.OrdinalIgnoreCase) && 
                     !estadoRoborEnsamble.Equals("En mantenimiento", StringComparison.OrdinalIgnoreCase) && 
                     !estadoRoborEnsamble.Equals("Fuera de servicio", StringComparison.OrdinalIgnoreCase)){
                         Console.WriteLine("Estado inválido. El estado debe ser 'Operativa', 'En mantenimiento' o 'Fuera de servicio'.");
@@ -346,7 +346,9 @@ public class Funciones{
             if(index == -1){
                 Console.WriteLine("No se encontro ningun robot con ese Id");
             }
+            Console.WriteLine("---------------");
             robots[index].MostrarInformacion();
+            Console.WriteLine("---------------");
         }
         public static void MostarRobotporFabricante(RobotIndustrial[] robots, int totalRobots){
             if(totalRobots == 0){
@@ -362,6 +364,7 @@ public class Funciones{
             bool encontrado =false;
             for(int i =0; i < totalRobots; i++){
                 if (robots[i].Fabricante.Equals(fabitanteBuscar, StringComparison.OrdinalIgnoreCase)){
+                    Console.WriteLine("*------------------");
                     robots[i].MostrarInformacion();
                     Console.WriteLine("--------------------");
                     encontrado = true;
@@ -393,7 +396,7 @@ public class Funciones{
             }
             Console.WriteLine("Ingrese el nuevo estado del Robot (Operativo, En mantenimiento, Fuera de servicio): ");
             string nuevoEstado = Console.ReadLine() ?? "";
-            while(!nuevoEstado.Equals("Operatvo", StringComparison.OrdinalIgnoreCase) && 
+            while(!nuevoEstado.Equals("Operativo", StringComparison.OrdinalIgnoreCase) && 
                   !nuevoEstado.Equals("En mantenimiento", StringComparison.OrdinalIgnoreCase) && 
                   !nuevoEstado.Equals("Fuera de servicio", StringComparison.OrdinalIgnoreCase))
             {
@@ -452,6 +455,7 @@ public class Funciones{
             if(index == -1){
                 Console.WriteLine("No se encontro ningun robot con ese Id");
             }
+             Console.WriteLine("---------------");
             Console.WriteLine($"ID: {robots[index].Id}.");
             Console.WriteLine($"Nombre: {robots[index].Nombre}.");
             Console.WriteLine($"Modelo: {robots[index].Modelo}.");
@@ -463,7 +467,8 @@ public class Funciones{
                 Console.WriteLine("Condicion Detectada: MANTENIMIENTO REQUERIDO");
             }else{
                 Console.WriteLine("Condicion Detectada: NO REQUIERE MANTENIMIENTO");
-            }        
+            }
+             Console.WriteLine("---------------");       
         }
         public static void MostarRobotRequiereMtto(RobotIndustrial[] robots, int totalRobots){
             if(totalRobots == 0){
@@ -473,8 +478,12 @@ public class Funciones{
             Console.WriteLine("Robots que requieren Mantenimiento");
             for(int i = 0; i < totalRobots; i++){
                 if(robots[i].HorasFuncionamiento > 2000){
+                    Console.WriteLine("*--------------");
                     robots[i].MostrarInformacion();
-                }
+                    Console.WriteLine("*--------------");
+            }else{
+                Console.WriteLine("No hay ningun robot que requiere Mantenimiento");
+            }
             }
         }
         public static void RegistarReporteFalla(ReporteFalla[] reportes, ref int contadorReportes, RobotIndustrial[] robots, int totalRobots){ 
@@ -636,7 +645,7 @@ public class Funciones{
             int mantenimiento =0;
             int fueraServicio = 0;
             for(int i =0; i < totalRobots; i++){
-                switch (robots[i].Estado.ToLower()){
+                switch (robots[i].Estado){
                     case "Operativo":
                         operativo++;
                         break;  
@@ -648,15 +657,13 @@ public class Funciones{
                         break;  
                 }
             }
-            double disponiblidad = (operativo / totalRobots)*100;
-
+            
             Console.WriteLine($"===== REPORTE DE FLOTA =====" );
             Console.WriteLine();
             Console.WriteLine($"Total de Robots: {totalRobots}" );
             Console.WriteLine($"Robots en opreracion: {operativo}." );
             Console.WriteLine($"Robots en Mantenimiento: {mantenimiento}." );
             Console.WriteLine($"Robots en Fuera de Servicio: {fueraServicio}" );
-            Console.WriteLine($"Disponibilidad de la Flota: {disponiblidad}" ); 
         }
         public static void GenerarReporteFalla(ReporteFalla[] reportes, int contadorReportes){
             if(contadorReportes == 0){
@@ -667,8 +674,8 @@ public class Funciones{
             int enRevision =0;
             int resueltas = 0;
             for(int i =0; i < contadorReportes; i++){
-                switch (reportes[i].EstadoReporte.ToLower()){
-                    case "Pendientes":
+                switch (reportes[i].EstadoReporte){
+                    case "Pendiente":
                         pendiente++;
                         break;  
                     case "En Revision":
@@ -792,7 +799,7 @@ public class Funciones{
             }
             Console.WriteLine("Datos guardados exitosamente");
         }
-        public static void CargarFalla(ReporteFalla[] reportes,  int contadorReportes){
+        public static void CargarFalla(ReporteFalla[] reportes, ref int contadorReportes){
             string archivo = "falla.txt";
             if (!File.Exists(archivo)){
                 Console.WriteLine("El archivo no existe.");
@@ -810,13 +817,13 @@ public class Funciones{
                         int idReporte = int.Parse(datos[0]);
                         int idRobot = int.Parse(datos[1]);
                         DateTime fecha;
-                        bool fechaValida = DateTime.TryParseExact(datos[2], "dd/MM/yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture,
-                            System.Globalization.DateTimeStyles.None,out fecha);
-                        if (!fechaValida){ 
-                            Console.WriteLine("La fecha del reporte no tiene un formato válido.");
-                            continue;
-                        
+                        DateTime.TryParse(datos[2].Trim(), new CultureInfo("es-MX"), DateTimeStyles.None, out fecha);
+                        /*if (DateTime.TryParse(datos[2].Trim(), new CultureInfo("es-MX"), DateTimeStyles.None, out fecha)){
+                            Console.WriteLine("Fecha convertida: " + fecha);
                         }
+                        else{
+                            Console.WriteLine("Error al convertir la fecha.");
+                            }*/
                         string descripcion =datos[3];
                         string severidad =datos[4];
                         string estadoReporte =datos[5];
@@ -834,6 +841,7 @@ public class Funciones{
             }   
         }
         public static int mostrarMenu(){
+            Console.WriteLine("");
             Console.WriteLine("Seleccione una opción:");
             Console.WriteLine("1. Registrar robot");
             Console.WriteLine("2. Mostrar todos los robots");
@@ -853,6 +861,7 @@ public class Funciones{
             Console.WriteLine("16. Guardar información de Falla");
             Console.WriteLine("17. Cargar información del Falla");
             Console.WriteLine("18. Salir");
+            Console.WriteLine("");
             Console.WriteLine("Seleccione una opcion: ");
             int opcion;
             while(!int.TryParse(Console.ReadLine(), out opcion) || opcion < 1 || opcion > 18)

@@ -57,10 +57,10 @@ public class Programa{
                     Funciones.CargarRobots(robots, ref totalRobots);
                     break;
                 case 16:
-                    Funciones.GenerarReporteFalla(reportes,contadorReportes);
+                    Funciones.guardarFalla(reportes,contadorReportes);
                     break;
                 case 17:
-                    Funciones.CargarFalla(reportes, contadorReportes);
+                    Funciones.CargarFalla(reportes, ref contadorReportes);
                     break;
                 case 18:
                     Console.WriteLine("Saliendo del programa...");

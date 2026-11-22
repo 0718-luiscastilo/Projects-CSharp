@@ -77,14 +77,14 @@ using System;
                     throw new ArgumentException("El estado del reporte no puede estar vacío.");
                 }
                 string valor = value.Trim();
-                if (!valor.Equals("Pendiente", StringComparison.OrdinalIgnoreCase) && !valor.Equals("En revisión", StringComparison.OrdinalIgnoreCase) &&
+                if (!valor.Equals("Pendiente", StringComparison.OrdinalIgnoreCase) && !valor.Equals("En Revision", StringComparison.OrdinalIgnoreCase) &&
                 !valor.Equals("Resuelto", StringComparison.OrdinalIgnoreCase)){
                     throw new ArgumentException("Estado no válido. Utiliza Pendiente, En revisión o Resuelto.");
                 }
                 if (valor.Equals("Pendiente", StringComparison.OrdinalIgnoreCase)){
                 estadoReporte = "Pendiente";
-                }else if (valor.Equals("En revisión", StringComparison.OrdinalIgnoreCase)){
-                estadoReporte = "En revisión";
+                }else if (valor.Equals("En Revision", StringComparison.OrdinalIgnoreCase)){
+                estadoReporte = "En Revision";
                 }else{
                 estadoReporte = "Resuelto";
                 }
@@ -119,5 +119,6 @@ using System;
             Console.WriteLine($"Severidad: {Severidad}");
             Console.WriteLine($"Estado: {EstadoReporte}");
             Console.WriteLine($"Solución: {Solucion}");
+            Console.WriteLine("--------------------");
         }
     }
