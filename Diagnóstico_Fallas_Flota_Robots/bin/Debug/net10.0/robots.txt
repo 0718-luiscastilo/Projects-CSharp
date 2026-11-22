@@ -1,0 +1,7 @@
+Robot Ensablaje, 1,Ensamblador,ENS-001,Abb,2000,900,85,Operativo,26,500,200, Herramienta A
+Robot Soldadura, 2,Soldador,Sol-258,Abb,2025,500,85,Fuera de Servicio,10,900,Soldadura A,3
+Robot de Trasporte, 3,Trasporte,Tas-951,Abb,2024,700,70,En Mantenimiento,5,60,15,100
+Robot Ensablaje, 4,Ensamble Base,ENS-509,Abb,2026,30,85,En Mantenimiento,1,600,20, Herramienta B
+Robot Soldadura, 5,Soldador Pieza,ABB,ABB,2021,60,70,En Mantenimiento,2,900,Soldadura C,10
+Robot Ensablaje, 6,Ensamblador 3,ENS159,Abb,2026,50,85,Operativo,20,600,20, Herramienta A
+Robot Soldadura, 7,Soldador 2,sol157,Abb,2025,500,85,Operativo,11,900,Soldadura 3,100

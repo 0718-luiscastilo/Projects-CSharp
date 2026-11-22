@@ -1,0 +1,4 @@
+1,1,20/11/2026 05:48:58 p. m.,No prende,Baja,Resuelto,Cambio de contacto
+2,3,20/11/2026 08:45:16 p. m.,No arranca,Alta,Pendiente,Falta Aceite
+3,6,22/11/2026 11:56:20 a. m.,No prende,Baja,Pendiente,Cambio de contacto
+4,7,22/11/2026 12:01:49 p. m.,No prende,Alta,Pendiente,Cambio de Contacto
