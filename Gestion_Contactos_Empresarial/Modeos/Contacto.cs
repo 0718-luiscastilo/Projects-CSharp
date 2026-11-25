@@ -170,6 +170,12 @@ public abstract class Contacto{
         public void CambiarEstado(EstadoContacto nuevoEstado){
             Estado = nuevoEstado;
         }
-       
+        public void RegistrarInteraccion(DateTime nuevaInteracion){
+            UltimaInterracion = nuevaInteracion;
+        }
+        public void ProgramarSeguimiento(DateTime nuevaFecha){
+            ProximoSeguimiento = nuevaFecha;
+        }
+        public abstract string ObtenerTipoContacto();
 
     }
