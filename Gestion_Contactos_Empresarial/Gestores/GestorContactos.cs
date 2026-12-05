@@ -1,13 +1,19 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-    public class GestorContactos : IBuscador{
+    public class GestorContactos{
         private List<Contacto> contactos;
         private IAlmacenamiento<Contacto> almacenamiento;
         private IBuscador buscador;
-        public GestorContactos(){
+        public GestorContactos(IBuscador buscador){
             contactos = new List<Contacto>();
+            if (buscador == null){
+                throw new ArgumentNullException(nameof(buscador));
+            }
+            this.buscador = buscador;
         }
+        
+
         public int TotalContactos{
             get { 
                 return contactos.Count; 
@@ -52,35 +58,23 @@ using System.Linq;
         public List<Contacto> ObtenerContactosInactivos(){
             return contactos.Where(c => c.Estado == EstadoContacto.Inactivo).ToList();
         }
-        public Contacto BuscarPorId(IEnumerable<Contacto> contactos, int id){
-            if(contactos == null){
-                throw new ArgumentNullException(nameof(contactos));
-            }
-            return contactos.FirstOrDefault(c => c.Id == id);
+        public Contacto BuscarPorId(int id){
+            return buscador.BuscarPorId(contactos, id);
         }
-        public Contacto BuscarPorNombre(IEnumerable<Contacto> contactos, string nombre){
-            if(contactos == null){
-                throw new ArgumentNullException(nameof(contactos));
-            }
-            return contactos.FirstOrDefault(c => c.Nombre.Equals(nombre, StringComparison.OrdinalIgnoreCase));
+        public Contacto BuscarPorNombre(string nombre){
+            return buscador.BuscarPorNombre(contactos, nombre);
         }
-        public Contacto BuscarPorTelefono(IEnumerable<Contacto> contactos, string telefono){
-            if(contactos == null){
-                throw new ArgumentNullException(nameof(contactos));
-            }
-            return contactos.FirstOrDefault(c => c.Telefono == telefono);
+        public Contacto BuscarPorTelefono(string telefono){
+            return buscador.BuscarPorTelefono(contactos, telefono);
         }
-        public Contacto BuscarPorCorreo(IEnumerable<Contacto> contactos, string correo){
-            if(contactos == null){
-                throw new ArgumentNullException(nameof(contactos));
-            }
-            return contactos.FirstOrDefault(c => c.Correo.Equals(correo, StringComparison.OrdinalIgnoreCase));
+        public Contacto BuscarPorCorreo(string correo){
+            return buscador.BuscarPorCorreo(contactos, correo);
         }
         public void ActualizarNombre(int id, string nuevoNombre){
             if (string.IsNullOrWhiteSpace(nuevoNombre)){
                 throw new ArgumentException("El nombre no puede estar vacío.");
             }
-            Contacto contacto = BuscarPorId(contactos, id);
+            Contacto contacto = BuscarPorId(id);
             if (contacto == null){
                 throw new InvalidOperationException("No se encontró el contacto.");
             }
@@ -90,7 +84,7 @@ using System.Linq;
             if (string.IsNullOrWhiteSpace(nuevoTelefono)){
                 throw new ArgumentException("El teléfono no puede estar vacío.");
             }
-            Contacto contacto = BuscarPorId(contactos, id);
+            Contacto contacto = BuscarPorId(id);
             if (contacto == null){
                 throw new InvalidOperationException("No se encontró el contacto.");
             }
@@ -100,7 +94,7 @@ using System.Linq;
             if (string.IsNullOrWhiteSpace(nuevoCorreo)){
                 throw new ArgumentException("El correo no puede estar vacío.");
             }
-            Contacto contacto = BuscarPorId(contactos, id);
+            Contacto contacto = BuscarPorId(id);
             if (contacto == null){
                 throw new InvalidOperationException("No se encontró el contacto.");
             }
@@ -110,7 +104,7 @@ using System.Linq;
             if (string.IsNullOrWhiteSpace(nuevaDireccion)){
                 throw new ArgumentException("La dirección no puede estar vacía.");
             }
-            Contacto contacto = BuscarPorId(contactos, id);
+            Contacto contacto = BuscarPorId(id);
             if (contacto == null){
                 throw new InvalidOperationException("No se encontró el contacto.");
             }
@@ -120,7 +114,7 @@ using System.Linq;
             if(!Enum.IsDefined(typeof(CategoriaComercial), nuevaCategoria)){
                 throw new ArgumentException("Categoría no válida.");
             }
-            Contacto contacto = BuscarPorId(contactos, id);
+            Contacto contacto = BuscarPorId(id);
             if (contacto == null){
                 throw new InvalidOperationException("No se encontró el contacto.");
             }
@@ -130,7 +124,7 @@ using System.Linq;
             if(!Enum.IsDefined(typeof(NivelPrioridad), nuevaPrioridad)){
                 throw new ArgumentException("Prioridad no válida.");
             }
-            Contacto contacto = BuscarPorId(contactos, id);
+            Contacto contacto = BuscarPorId(id);
             if (contacto == null){
                 throw new InvalidOperationException("No se encontró el contacto.");
             }
@@ -140,35 +134,35 @@ using System.Linq;
             if(!Enum.IsDefined(typeof(EstadoContacto), nuevoEstado)){
                 throw new ArgumentException("Estado no válido.");
             }
-            Contacto contacto = BuscarPorId(contactos, id);
+            Contacto contacto = BuscarPorId(id);
             if (contacto == null){
                 throw new InvalidOperationException("No se encontró el contacto.");
             }
             contacto.Estado = nuevoEstado;
         }
         public void EliminarContacto(int id){
-            Contacto contacto = BuscarPorId(contactos, id);
+            Contacto contacto = BuscarPorId(id);
             if (contacto == null){
                 throw new InvalidOperationException("No se encontró el contacto.");
             }
             contactos.Remove(contacto);
         }
         public void CambiarCategoria(int id, CategoriaComercial categoria){
-            Contacto contacto = BuscarPorId(contactos, id);
+            Contacto contacto = BuscarPorId(id);
             if (contacto == null){
                 throw new InvalidOperationException("No se encontró el contacto.");
             }
             contacto.Categoria = categoria;
         }
         public void CambiarPrioridad(int id, NivelPrioridad prioridad){
-            Contacto contacto = BuscarPorId(contactos, id);
+            Contacto contacto = BuscarPorId(id);
             if (contacto == null){
                 throw new InvalidOperationException("No se encontró el contacto.");
             }
             contacto.Prioridad = prioridad;
         }
         public void CambiarEstado(int id, EstadoContacto estado){
-            Contacto contacto = BuscarPorId(contactos, id);
+            Contacto contacto = BuscarPorId(id);
             if (contacto == null){
                 throw new InvalidOperationException("No se encontró el contacto.");
             }
