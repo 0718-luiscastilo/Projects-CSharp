@@ -116,7 +116,7 @@ public class Seguimiento{
         return !Realizado && FechaProgramada.Date < DateTime.Today;
     }
     public bool EsParaHoy(){
-        return FechaProgramada == DateTime.Today;
+        return FechaProgramada.Date == DateTime.Today;
     }
     
 }
