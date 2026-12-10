@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Diagnóstico_Fallas_Flota_Robots")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f0e043cfe98cf698ddf9f4bffb4de33433c64d3d")]
 [assembly: System.Reflection.AssemblyProductAttribute("Diagnóstico_Fallas_Flota_Robots")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Diagnóstico_Fallas_Flota_Robots")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
