@@ -11,6 +11,11 @@ public class GestorTareas{
         }
         this.gestorContactos = gestorContactos;
     }
+    public int TotalTareas{
+        get{
+           return tareas.Count; 
+        }
+    }
     public void RegistrarTarea(TareaComercial nuevaTarea){
         if(nuevaTarea == null){
             throw new ArgumentNullException(nameof(nuevaTarea), "La tarea no puede ser nula.");
