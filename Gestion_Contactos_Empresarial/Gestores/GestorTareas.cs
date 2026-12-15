@@ -3,13 +3,19 @@ using System.Collections.Generic;
 using System.Linq;
 public class GestorTareas{
     private List<TareaComercial> tareas;
+    private IAlmacenamiento<TareaComercial> almacenamiento;
     private GestorContactos gestorContactos;
-    public GestorTareas(GestorContactos gestorContactos){
-        tareas = new List<TareaComercial>();
+    public GestorTareas(GestorContactos gestorContactos, IAlmacenamiento<TareaComercial> almacenamiento){
+        
         if (gestorContactos == null){
             throw new ArgumentNullException(nameof(gestorContactos));
         }
+        if (almacenamiento == null){
+            throw new ArgumentNullException(nameof(almacenamiento));
+        }
+        tareas = new List<TareaComercial>();
         this.gestorContactos = gestorContactos;
+        this.almacenamiento = almacenamiento;
     }
     public int TotalTareas{
         get{

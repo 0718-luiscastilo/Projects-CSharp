@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Gestion_Contactos_Empresarial")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e229ef42f909b2bf7854d424fdb7acf032e0ae3e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+493843087d57da7c382c946306c661ee968ffa96")]
 [assembly: System.Reflection.AssemblyProductAttribute("Gestion_Contactos_Empresarial")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Gestion_Contactos_Empresarial")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -4,13 +4,18 @@ using System.Linq;
     public class GestorInteracciones{
         private List<Interaccion> interacciones;
         private GestorContactos gestorContactos;
+        private IAlmacenamiento<Interaccion> almacenamiento;
 
-        public GestorInteracciones(GestorContactos gestorContactos){
+        public GestorInteracciones(GestorContactos gestorContactos, IAlmacenamiento<Interaccion> almacenamiento){
             if (gestorContactos == null){
-                throw new ArgumentNullException(nameof(gestorContactos), "El gestor de contactos no puede ser nulo.");
+                throw new ArgumentNullException(nameof(gestorContactos));
+            }
+            if (almacenamiento == null){
+                throw new ArgumentNullException(nameof(almacenamiento));
             }
             interacciones = new List<Interaccion>();
             this.gestorContactos = gestorContactos;
+            this.almacenamiento = almacenamiento;
         }
         public int TotalInteracciones{
             get { 

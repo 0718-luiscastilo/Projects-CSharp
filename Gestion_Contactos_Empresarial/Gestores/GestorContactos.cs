@@ -5,11 +5,16 @@ using System.Linq;
         private List<Contacto> contactos;
         private IAlmacenamiento<Contacto> almacenamiento;
         private IBuscador buscador;
-        public GestorContactos(IBuscador buscador){
-            contactos = new List<Contacto>();
+        
+        public GestorContactos(IAlmacenamiento<Contacto> almacenamiento,IBuscador buscador){
+            if (almacenamiento == null){
+                throw new ArgumentNullException(nameof(almacenamiento));
+            }
             if (buscador == null){
                 throw new ArgumentNullException(nameof(buscador));
             }
+            contactos = new List<Contacto>();
+            this.almacenamiento = almacenamiento;
             this.buscador = buscador;
         }
         
@@ -211,6 +216,12 @@ using System.Linq;
         public void ContarContactosPorEstado(EstadoContacto estado){
             int totalPorEstado = contactos.Count(c => c.Estado == estado);
             Console.WriteLine($"Total de contactos con estado {estado}: {totalPorEstado}");
+        }
+        public void GuardarContactos(string ruta){
+            almacenamiento.Guardar(contactos, ruta);
+        }
+        public void CargarContactos(string ruta){
+            contactos = almacenamiento.Cargar(ruta);
         }
         
     }

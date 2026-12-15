@@ -4,13 +4,18 @@ using System.Linq;
 public class GestorSeguimientos{
     private List<Seguimiento> seguimientos;
     private GestorContactos gestorContactos;
+    private IAlmacenamiento<Seguimiento> almacenamiento;
     
-    public GestorSeguimientos(GestorContactos gestorContactos){
+    public GestorSeguimientos(GestorContactos gestorContactos, IAlmacenamiento<Seguimiento> almacenamiento){
         if (gestorContactos == null){
             throw new ArgumentNullException(nameof(gestorContactos));
         }
+        if (almacenamiento == null){
+            throw new ArgumentNullException(nameof(almacenamiento));
+        }
         seguimientos = new List<Seguimiento>();
         this.gestorContactos = gestorContactos;
+        this.almacenamiento = almacenamiento;
     }
     public int TotalSeguimientos{
         get {

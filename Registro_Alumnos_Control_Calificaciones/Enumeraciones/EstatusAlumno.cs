@@ -1,4 +1,4 @@
 public enum EstatusAlumno{
-    Aprovado,
+    Aprobado,
     Reprobado,
 }
