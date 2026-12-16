@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "f:\\Programacion\\Repositorios\\Projects C#\\Registro_Alumnos_Control_Calificaciones\\Registro_Alumnos_Control_Calificaciones.csproj": {}
+    "F:\\Programacion\\Repositorios\\Projects C#\\Registro_Alumnos_Control_Calificaciones\\Registro_Alumnos_Control_Calificaciones.csproj": {}
   },
   "projects": {
-    "f:\\Programacion\\Repositorios\\Projects C#\\Registro_Alumnos_Control_Calificaciones\\Registro_Alumnos_Control_Calificaciones.csproj": {
+    "F:\\Programacion\\Repositorios\\Projects C#\\Registro_Alumnos_Control_Calificaciones\\Registro_Alumnos_Control_Calificaciones.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "f:\\Programacion\\Repositorios\\Projects C#\\Registro_Alumnos_Control_Calificaciones\\Registro_Alumnos_Control_Calificaciones.csproj",
+        "projectUniqueName": "F:\\Programacion\\Repositorios\\Projects C#\\Registro_Alumnos_Control_Calificaciones\\Registro_Alumnos_Control_Calificaciones.csproj",
         "projectName": "Registro_Alumnos_Control_Calificaciones",
-        "projectPath": "f:\\Programacion\\Repositorios\\Projects C#\\Registro_Alumnos_Control_Calificaciones\\Registro_Alumnos_Control_Calificaciones.csproj",
+        "projectPath": "F:\\Programacion\\Repositorios\\Projects C#\\Registro_Alumnos_Control_Calificaciones\\Registro_Alumnos_Control_Calificaciones.csproj",
         "packagesPath": "C:\\Users\\lenovo\\.nuget\\packages\\",
-        "outputPath": "f:\\Programacion\\Repositorios\\Projects C#\\Registro_Alumnos_Control_Calificaciones\\obj\\",
+        "outputPath": "F:\\Programacion\\Repositorios\\Projects C#\\Registro_Alumnos_Control_Calificaciones\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\lenovo\\AppData\\Roaming\\NuGet\\NuGet.Config"

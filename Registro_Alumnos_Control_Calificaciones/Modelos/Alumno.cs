@@ -5,7 +5,7 @@ public class Alumno{
     private string nombreCompleto;
     private string matricula;
     private int edad;
-    private int[] calificaciones;
+    private double[] calificaciones;
     private double promedio;
     private EstatusAlumno estatus;
 
@@ -43,17 +43,11 @@ public class Alumno{
         }
     }
     public double Promedio{
-        get{
-            return promedio;
-        }
-        set{
-            if(value < 0){
-                throw new ArgumentException ("El Diametro no puede ser menor que cero.");
-            }
-            promedio = value;
+        get { 
+            return CalcularPromedio(); 
         }
     }
-    public int[] Calificaciones{
+    public double[] Calificaciones{
         get{
            return calificaciones; 
         }
@@ -62,23 +56,16 @@ public class Alumno{
         }
     }
     public EstatusAlumno Estatus{
-            get { 
-                return estatus; 
-            }
-            set {
-                if (!Enum.IsDefined(typeof(EstatusAlumno), value)){
-                    throw new ArgumentException("El estado no puede estar vacío.");
-                }     
-                estatus = value; 
+        get { 
+            return DeterminarEstatus(); 
             }
         }
-    public Alumno(string nombreCompleto, string matricula, int edad, int[] calificaciones, double promedio, EstatusAlumno estatus){
+    public Alumno(string nombreCompleto, string matricula, int edad, double[] calificaciones){
         NombreCompleto = nombreCompleto;
         Matricula = matricula;
         Edad = edad;
         Calificaciones = calificaciones;
-        Promedio = promedio;
-        Estatus = estatus;
+
     }
     public double CalcularPromedio(){
         if (Calificaciones == null || Calificaciones.Length == 0){
