@@ -1,9 +1,12 @@
 using System;
+using System.Globalization;
+
 namespace SistemaEscolar.Servicios
 {
 public class SistemaEscolar{
     public Grupo GrupoActual { get; set; }
     public bool EnEjecucion { get; set; }
+    private const string RutaArchivo = "alumnos.txt";
     public SistemaEscolar(){
         GrupoActual = new Grupo("3A", new List<Alumno>(), 30);
         EnEjecucion = false;
@@ -12,7 +15,7 @@ public class SistemaEscolar{
         EnEjecucion = true;
         while (EnEjecucion){
             MostrarMenu();
-            int opcion = LeerEntero("Seleccione una opción: ", 1, 5);
+            int opcion = LeerEntero("Seleccione una opción: ", 1, 7);
             switch ((OpcionMenu)opcion){
                 case OpcionMenu.RegistrarAlumno:
                     RegistrarAlumno();
@@ -25,6 +28,12 @@ public class SistemaEscolar{
                     break;
                 case OpcionMenu.MostrarEstadisticas:
                     MostrarEstadisticas();
+                    break;
+                case OpcionMenu.GuardarAlumos:
+                    GuardarAlumnos();
+                    break;
+                case OpcionMenu.CargarAlumnos:
+                    CargarAlumnos();
                     break;
                 case OpcionMenu.Salir:
                     EnEjecucion = false;
@@ -43,7 +52,9 @@ public class SistemaEscolar{
         Console.WriteLine("2. Mostrar todos los alumnos");
         Console.WriteLine("3. Buscar alumno por matrícula");
         Console.WriteLine("4. Mostrar estadísticas del grupo");
-        Console.WriteLine("5. Salir");
+        Console.WriteLine("5. Guardar Alumno");
+        Console.WriteLine("6. Cargar Alumno");
+        Console.WriteLine("7. Salir");
     }
     public void RegistrarAlumno(){
         if (GrupoActual.TotalAlumnos >= GrupoActual.CapacidadMaxima){
@@ -158,6 +169,73 @@ public class SistemaEscolar{
                 Console.WriteLine("Ingrese una calificación válida.");
             }
         }
+    }
+    public void GuardarAlumnos(){
+        try{
+            using (StreamWriter escritor = new StreamWriter(RutaArchivo)){
+                for (int i = 0; i < GrupoActual.Alumnos.Count; i++){
+                    Alumno alumno = GrupoActual.Alumnos[i];
+                    escritor.WriteLine($"{alumno.NombreCompleto}|{alumno.Matricula}|{alumno.Edad}|" +
+                        $"{alumno.Calificaciones[0].ToString(CultureInfo.InvariantCulture)}|" +
+                        $"{alumno.Calificaciones[1].ToString(CultureInfo.InvariantCulture)}|" +
+                        $"{alumno.Calificaciones[2].ToString(CultureInfo.InvariantCulture)}");
+            }
+        }
+        Console.WriteLine($"Se guardaron {GrupoActual.TotalAlumnos} alumnos en {RutaArchivo}.");
+        }
+        catch (IOException ex){
+            Console.WriteLine($"No se pudo guardar el archivo: {ex.Message}");
+        }
+        catch (UnauthorizedAccessException ex){
+            Console.WriteLine($"No se pudo guardar el archivo: {ex.Message}");
+        }
+    }
+    public void CargarAlumnos(){
+        if (!File.Exists(RutaArchivo)){
+            Console.WriteLine("Todavía no existe el archivo de alumnos.");
+            return;
+        }
+        int cargados = 0;
+        int omitidos = 0;
+        try{
+            using (StreamReader lector = new StreamReader(RutaArchivo)){
+                string? linea;
+                while ((linea = lector.ReadLine()) != null){
+                    if (string.IsNullOrWhiteSpace(linea)){
+                        continue;
+                    }
+                    string[] datos = linea.Split('|');
+                    if (datos.Length != 6){
+                        omitidos++;
+                        continue;
+                    }
+                    try{
+                        string nombreCompleto = datos[0].Trim();
+                        string matricula = datos[1].Trim();
+                        int edad = int.Parse(datos[2]);
+                        double[] calificaciones = new double[3];
+                        for (int i = 0; i < calificaciones.Length; i++){
+                            calificaciones[i] = double.Parse(datos[3 + i], CultureInfo.InvariantCulture);
+                        }
+                        Alumno alumno = new Alumno(nombreCompleto, matricula, edad, calificaciones);
+                        if (GrupoActual.AgregarAlumno(alumno)){
+                            cargados++;
+                        }
+                        else{
+                            omitidos++;
+                        }
+                    }catch (FormatException){
+                        omitidos++;
+                    }
+                    catch (ArgumentException){
+                        omitidos++;
+                    }
+                }
+            }
+            Console.WriteLine($"Se cargaron {cargados} alumnos. Omitidos: {omitidos}.");
+            }catch (IOException ex){
+                Console.WriteLine($"No se pudo cargar el archivo: {ex.Message}");
+            }
     }
 }
 }

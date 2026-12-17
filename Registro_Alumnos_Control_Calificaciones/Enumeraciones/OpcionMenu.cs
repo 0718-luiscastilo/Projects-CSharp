@@ -3,5 +3,7 @@ public enum OpcionMenu{
         MostrarAlumnos =2,
         BuscarAlumno = 3,
         MostrarEstadisticas = 4,
-        Salir =5,
+        GuardarAlumos = 5,
+        CargarAlumnos =6,
+        Salir =7,
     }

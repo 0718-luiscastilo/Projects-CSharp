@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Registro_Alumnos_Control_Calificaciones")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7d2f4bbd784e5d4c13e1714fb31fe88f192210e7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+04d6ed314854e4de15539a1f8be8c6c378f1f584")]
 [assembly: System.Reflection.AssemblyProductAttribute("Registro_Alumnos_Control_Calificaciones")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Registro_Alumnos_Control_Calificaciones")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
